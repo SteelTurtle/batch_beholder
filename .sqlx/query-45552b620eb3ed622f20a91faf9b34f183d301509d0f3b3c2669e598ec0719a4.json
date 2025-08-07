@@ -1,0 +1,34 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT step_execution_id, short_context, serialized_context FROM spring_batch.batch_step_execution_context WHERE step_execution_id = $1",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "step_execution_id",
+        "type_info": "Int8"
+      },
+      {
+        "ordinal": 1,
+        "name": "short_context",
+        "type_info": "Varchar"
+      },
+      {
+        "ordinal": 2,
+        "name": "serialized_context",
+        "type_info": "Text"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int8"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      true
+    ]
+  },
+  "hash": "45552b620eb3ed622f20a91faf9b34f183d301509d0f3b3c2669e598ec0719a4"
+}

@@ -1,0 +1,130 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT step_execution_id, version, step_name, job_execution_id, create_time, start_time, end_time, status, commit_count, read_count, filter_count, write_count, read_skip_count, write_skip_count, process_skip_count, rollback_count, exit_code, exit_message, last_updated FROM spring_batch.batch_step_execution WHERE step_execution_id = $1",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "step_execution_id",
+        "type_info": "Int8"
+      },
+      {
+        "ordinal": 1,
+        "name": "version",
+        "type_info": "Int8"
+      },
+      {
+        "ordinal": 2,
+        "name": "step_name",
+        "type_info": "Varchar"
+      },
+      {
+        "ordinal": 3,
+        "name": "job_execution_id",
+        "type_info": "Int8"
+      },
+      {
+        "ordinal": 4,
+        "name": "create_time",
+        "type_info": "Timestamp"
+      },
+      {
+        "ordinal": 5,
+        "name": "start_time",
+        "type_info": "Timestamp"
+      },
+      {
+        "ordinal": 6,
+        "name": "end_time",
+        "type_info": "Timestamp"
+      },
+      {
+        "ordinal": 7,
+        "name": "status",
+        "type_info": "Varchar"
+      },
+      {
+        "ordinal": 8,
+        "name": "commit_count",
+        "type_info": "Int8"
+      },
+      {
+        "ordinal": 9,
+        "name": "read_count",
+        "type_info": "Int8"
+      },
+      {
+        "ordinal": 10,
+        "name": "filter_count",
+        "type_info": "Int8"
+      },
+      {
+        "ordinal": 11,
+        "name": "write_count",
+        "type_info": "Int8"
+      },
+      {
+        "ordinal": 12,
+        "name": "read_skip_count",
+        "type_info": "Int8"
+      },
+      {
+        "ordinal": 13,
+        "name": "write_skip_count",
+        "type_info": "Int8"
+      },
+      {
+        "ordinal": 14,
+        "name": "process_skip_count",
+        "type_info": "Int8"
+      },
+      {
+        "ordinal": 15,
+        "name": "rollback_count",
+        "type_info": "Int8"
+      },
+      {
+        "ordinal": 16,
+        "name": "exit_code",
+        "type_info": "Varchar"
+      },
+      {
+        "ordinal": 17,
+        "name": "exit_message",
+        "type_info": "Varchar"
+      },
+      {
+        "ordinal": 18,
+        "name": "last_updated",
+        "type_info": "Timestamp"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int8"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ]
+  },
+  "hash": "eb233a90983ad5d16c3c851747fbb324f264e6ac6b02849c30967026d75e9c16"
+}

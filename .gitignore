@@ -1,0 +1,63 @@
+# Rust build artifacts
+/target/
+/Cargo.lock
+
+# IDE and editor files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS generated files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# Logs
+*.log
+
+# Runtime data
+pids
+*.pid
+*.seed
+*.pid.lock
+
+# Environment variables
+.env
+.env.local
+.env.*.local
+
+# Database files
+*.db
+*.sqlite
+*.sqlite3
+
+# Backup files
+*.bak
+*.backup
+*.tmp
+
+# Coverage reports
+tarpaulin-report.html
+coverage/
+lcov.info
+
+# Flamegraph output
+flamegraph.svg
+perf.data*
+
+# Criterion benchmark output
+target/criterion/
+
+# Memory profiling
+massif.out.*
+callgrind.out.*
+
+# Additional Rust-specific
+**/*.rs.bk
+*.pdb

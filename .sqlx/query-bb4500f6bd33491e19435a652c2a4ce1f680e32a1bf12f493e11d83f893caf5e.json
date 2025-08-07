@@ -1,0 +1,40 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT job_instance_id, version, job_name, job_key FROM spring_batch.batch_job_instance WHERE job_name ILIKE $1 ORDER BY job_name, job_instance_id DESC",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "job_instance_id",
+        "type_info": "Int8"
+      },
+      {
+        "ordinal": 1,
+        "name": "version",
+        "type_info": "Int8"
+      },
+      {
+        "ordinal": 2,
+        "name": "job_name",
+        "type_info": "Varchar"
+      },
+      {
+        "ordinal": 3,
+        "name": "job_key",
+        "type_info": "Varchar"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Text"
+      ]
+    },
+    "nullable": [
+      false,
+      true,
+      false,
+      false
+    ]
+  },
+  "hash": "bb4500f6bd33491e19435a652c2a4ce1f680e32a1bf12f493e11d83f893caf5e"
+}

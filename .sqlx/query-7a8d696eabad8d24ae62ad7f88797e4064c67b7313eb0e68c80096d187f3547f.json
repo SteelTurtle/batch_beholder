@@ -1,0 +1,58 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n        SELECT \n            COUNT(*) as total_executions,\n            COUNT(CASE WHEN je.status = 'COMPLETED' THEN 1 END) as completed_count,\n            COUNT(CASE WHEN je.status = 'FAILED' THEN 1 END) as failed_count,\n            COUNT(CASE WHEN je.status IN ('STARTED', 'STARTING') THEN 1 END) as running_count,\n            AVG(EXTRACT(EPOCH FROM (je.end_time - je.start_time))) as avg_duration_seconds,\n            MIN(je.create_time) as first_execution,\n            MAX(je.create_time) as last_execution\n        FROM spring_batch.batch_job_execution je\n        JOIN spring_batch.batch_job_instance ji ON je.job_instance_id = ji.job_instance_id\n        WHERE ji.job_name = $1\n        ",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "total_executions",
+        "type_info": "Int8"
+      },
+      {
+        "ordinal": 1,
+        "name": "completed_count",
+        "type_info": "Int8"
+      },
+      {
+        "ordinal": 2,
+        "name": "failed_count",
+        "type_info": "Int8"
+      },
+      {
+        "ordinal": 3,
+        "name": "running_count",
+        "type_info": "Int8"
+      },
+      {
+        "ordinal": 4,
+        "name": "avg_duration_seconds",
+        "type_info": "Numeric"
+      },
+      {
+        "ordinal": 5,
+        "name": "first_execution",
+        "type_info": "Timestamp"
+      },
+      {
+        "ordinal": 6,
+        "name": "last_execution",
+        "type_info": "Timestamp"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Text"
+      ]
+    },
+    "nullable": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+    ]
+  },
+  "hash": "7a8d696eabad8d24ae62ad7f88797e4064c67b7313eb0e68c80096d187f3547f"
+}

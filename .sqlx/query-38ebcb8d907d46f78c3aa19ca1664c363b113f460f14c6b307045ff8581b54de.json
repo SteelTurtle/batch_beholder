@@ -1,0 +1,46 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT job_execution_id, parameter_name, parameter_type, parameter_value, identifying FROM spring_batch.batch_job_execution_params WHERE job_execution_id = $1 ORDER BY parameter_name",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "job_execution_id",
+        "type_info": "Int8"
+      },
+      {
+        "ordinal": 1,
+        "name": "parameter_name",
+        "type_info": "Varchar"
+      },
+      {
+        "ordinal": 2,
+        "name": "parameter_type",
+        "type_info": "Varchar"
+      },
+      {
+        "ordinal": 3,
+        "name": "parameter_value",
+        "type_info": "Varchar"
+      },
+      {
+        "ordinal": 4,
+        "name": "identifying",
+        "type_info": "Bpchar"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int8"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      false,
+      true,
+      false
+    ]
+  },
+  "hash": "38ebcb8d907d46f78c3aa19ca1664c363b113f460f14c6b307045ff8581b54de"
+}

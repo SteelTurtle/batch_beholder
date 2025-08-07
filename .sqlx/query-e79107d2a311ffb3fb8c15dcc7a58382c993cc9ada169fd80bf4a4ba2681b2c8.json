@@ -1,0 +1,70 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n            SELECT \n                je.job_execution_id,\n                je.job_instance_id,\n                ji.job_name,\n                je.status,\n                je.create_time,\n                je.start_time,\n                je.end_time,\n                EXTRACT(EPOCH FROM (je.end_time - je.start_time))::bigint as duration_seconds,\n                je.exit_code\n            FROM spring_batch.batch_job_execution je\n            JOIN spring_batch.batch_job_instance ji ON je.job_instance_id = ji.job_instance_id\n            WHERE je.job_execution_id = $1\n            ",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "job_execution_id",
+        "type_info": "Int8"
+      },
+      {
+        "ordinal": 1,
+        "name": "job_instance_id",
+        "type_info": "Int8"
+      },
+      {
+        "ordinal": 2,
+        "name": "job_name",
+        "type_info": "Varchar"
+      },
+      {
+        "ordinal": 3,
+        "name": "status",
+        "type_info": "Varchar"
+      },
+      {
+        "ordinal": 4,
+        "name": "create_time",
+        "type_info": "Timestamp"
+      },
+      {
+        "ordinal": 5,
+        "name": "start_time",
+        "type_info": "Timestamp"
+      },
+      {
+        "ordinal": 6,
+        "name": "end_time",
+        "type_info": "Timestamp"
+      },
+      {
+        "ordinal": 7,
+        "name": "duration_seconds",
+        "type_info": "Int8"
+      },
+      {
+        "ordinal": 8,
+        "name": "exit_code",
+        "type_info": "Varchar"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int8"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      false,
+      true,
+      false,
+      true,
+      true,
+      null,
+      true
+    ]
+  },
+  "hash": "e79107d2a311ffb3fb8c15dcc7a58382c993cc9ada169fd80bf4a4ba2681b2c8"
+}

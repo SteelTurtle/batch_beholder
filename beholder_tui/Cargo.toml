@@ -1,0 +1,17 @@
+[package]
+name = "beholder_tui"
+version = "0.1.0"
+edition = "2024"
+
+[[bin]]
+name = "beholder_tui"
+path = "src/main.rs"
+
+[dependencies]
+beholder_lib = { path = "../beholder_lib" }
+anyhow = { workspace = true }
+tokio = { workspace = true }
+dotenv = { workspace = true }
+chrono = { workspace = true }
+ratatui = { workspace = true }
+crossterm = { workspace = true }
